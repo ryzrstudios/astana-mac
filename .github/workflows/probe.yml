@@ -1,7 +1,7 @@
-name: probe
+name: probe mac
 on: workflow_dispatch
 jobs:
   p:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     steps:
-      - run: echo hello
+      - run: sw_vers && echo ok
