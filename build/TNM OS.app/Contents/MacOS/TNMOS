@@ -1,0 +1,17 @@
+#!/bin/bash
+# TNM OS — opens the studio in its own window. Nothing is stored locally: the app in the Dock is
+# always the live one, so there is no updater to go stale.
+URL="https://shifu.ryzrstudios.au/"
+CHROME="/Applications/Google Chrome.app"
+EDGE="/Applications/Microsoft Edge.app"
+BRAVE="/Applications/Brave Browser.app"
+
+if [ -d "$CHROME" ]; then
+  open -na "$CHROME" --args --app="$URL" --window-size=1200,860
+elif [ -d "$EDGE" ]; then
+  open -na "$EDGE" --args --app="$URL"
+elif [ -d "$BRAVE" ]; then
+  open -na "$BRAVE" --args --app="$URL"
+else
+  open "$URL"
+fi

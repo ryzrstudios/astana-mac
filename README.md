@@ -13,11 +13,14 @@ Dock is never out of date.
 
 ## Build it
 
-The disk image has to be made on macOS. Two ways:
+Built and published from this repo's GitHub Actions on `macos-latest` (the `macos-14` label no
+longer schedules — jobs sit at "cancelled" with zero steps, which looks like a permissions problem
+and is not). Every run attaches `Astana.dmg` to the release tagged `astana-mac`.
 
-- **GitHub**: Actions → *Build Astana for Mac* → *Run workflow*. `Astana.dmg` appears as a run
-  artifact and on the release tagged `astana-mac`.
-- **Your own Mac**: `python3 make_dmg.py` — writes `build/Astana.app` and `build/Astana.dmg`.
+- **GitHub**: Actions → *Build Astana for Mac* → *Run workflow*.
+- **A Mac**: `python3 make_dmg.py` — writes `build/Astana.app` and `build/Astana.dmg`.
+- **Offline fallback**: `python3 build_app_linux.py` assembles the same bundle on Linux (plist,
+  launcher, icns written by hand) and zips it — `build/Astana-mac.zip`, no macOS needed.
 
 ## What is in the bundle
 

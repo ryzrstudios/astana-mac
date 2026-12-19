@@ -1,4 +1,4 @@
-name: Build Astana for Mac
+name: Build TNM OS for Mac
 
 # Makes Astana.dmg on GitHub's macOS runner and attaches it to the run and to a release.
 # Run it by hand in Actions, or it runs when the builder changes.
@@ -27,7 +27,7 @@ permissions:
 
 jobs:
   dmg:
-    runs-on: macos-latest
+    runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
 
@@ -40,13 +40,13 @@ jobs:
           python3 make_dmg.py
           ls -lh build/
           echo "sha256:"
-          shasum -a 256 build/Astana.dmg
+          shasum -a 256 build/TNM-OS.dmg
 
       - name: Upload the dmg as a run artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Astana-dmg
-          path: build/Astana.dmg
+          name: TNM-OS-dmg
+          path: build/TNM-OS.dmg
           if-no-files-found: error
 
       - name: Attach to a release tagged astana-mac
@@ -54,9 +54,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: astana-mac
-          name: Astana for Mac
+          name: TNM OS for Mac
           body: |
             Astana - Talha's agent studio, packaged for macOS.
-            Drag Astana to Applications. First launch: right-click then Open (unsigned build).
-          files: build/Astana.dmg
+            Drag TNM OS to Applications. First launch: right-click then Open (unsigned build).
+          files: build/TNM-OS.dmg
           fail_on_unmatched_files: true
